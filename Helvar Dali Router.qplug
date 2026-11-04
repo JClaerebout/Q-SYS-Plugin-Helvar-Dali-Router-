@@ -1,4 +1,4 @@
-BuildVersion = "1.0.0.1"
+BuildVersion = "1.0.1.0"
 PluginInfo = {
 	-- Use a tilde (~) to seperate the name into a folder
     Name = "Helvar~Helvar Dali Router v" .. BuildVersion, -- preferred format is "manufacturer~plugin name version"
@@ -104,7 +104,6 @@ function GetControls(props)
     table.insert(ctls, {
         Name = "IP",
         ControlType = "Text",
-        DefaultValue = "0.0.0.0",
         Count = 1,
         PinStyle = "Input",
         UserPin = true
@@ -399,6 +398,12 @@ function ConvertColor(c)
 end
 
 function funcConnectSocket()
+  if not ip.String:match("%S") then
+    socket:Disconnect()
+    Controls.Status.Value = STATUS_VALUES["NOT_PRESENT"]
+    Controls.Status.String = "Enter router IP address"
+    return
+  end
   socket:Connect(ip.String,port)
   print("Connecting...")
   Controls.Status.Value = 5
@@ -456,6 +461,7 @@ function Initialize()
         end
     end
 
+    ip.EventHandler = funcConnectSocket
     funcConnectSocket()
 
     local incrementTimers = {}
@@ -516,8 +522,6 @@ function Initialize()
             end
         end
     end
-
-    ip.EventHandler = funcConnectSocket
 
     for key,value in pairs(Controls.Level) do
         Controls.Level[key].EventHandler = function(ctrl)

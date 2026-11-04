@@ -15,7 +15,8 @@ This plugin is designed for scalable installations, supporting multiple DALI gro
  | version | notes |
  |---------|-------|
  | V1.0.0.0 | Initial release |
- | V1.0.0.1 | Added foldable control pins | 
+ | V1.0.0.1 | Added foldable control pins |
+ | V1.0.1.0 | Fix blank IP startup and register IP changes before connecting |
 
 ---
 
@@ -36,7 +37,7 @@ This plugin is designed for scalable installations, supporting multiple DALI gro
 | Property | Value |
 |----------|------|
 | Name | Helvar DALI Router |
-| Version | 1.0.0.1 |
+| Version | 1.0.1.0 |
 | Author | Jens Claerebout |
 | Protocol | TCP |
 | Default Port | 50000 |
